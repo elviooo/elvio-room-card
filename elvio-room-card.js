@@ -9324,9 +9324,10 @@ h1 { margin: 6px 0 16px; font-size: clamp(56px, 7.5vw, 104px); font-weight: 700;
 .chip { display: flex; align-items: center; gap: 9px; min-width: 0; max-width: 100%; height: 40px;
   padding: 0 14px 0 6px; border-radius: 14px;
   background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.16);
-  backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
-  font-size: 12px; line-height: 1.15; }
-.chip { cursor: pointer; text-align: left; color: inherit; font: inherit; }
+  backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%); }
+/* „font“ setzt auch die Zeilenhöhe zurück (Dashboard: 1,6) – zwei Zeilen wären dann höher als
+   das Feld. Die eigene Zeilenhöhe muss deshalb danach stehen. */
+.chip { cursor: pointer; text-align: left; color: inherit; font: inherit; line-height: 1.2; }
 .chip:active { transform: scale(.97); }
 .chip .av { width: 28px; height: 28px; border-radius: 9px; overflow: hidden; flex: none;
   display: grid; place-items: center; background: rgba(255,255,255,.14);
@@ -10003,7 +10004,7 @@ header .pillbtn { height: 36px; padding: 0 14px 0 11px; font-size: 14px; --mdc-i
   .np-controls .np-play { width: 42px; height: 42px; }
   .tile.tv { gap: 10px; padding: 14px 12px 12px 16px; }
   .tv-controls button { width: 34px; height: 34px; }
-  .tile { min-height: 124px; padding-left: 20px; }
+  .tile { min-height: 124px; padding-left: 20px; padding-right: 54px; }
   /* Musik-Kachel wie die Licht-Kachel: Text oben links, ein Knopf oben rechts, Regler unten.
      Die Lupe entfällt – ein Tipp auf die Kachel öffnet die Suche, solange nichts läuft. */
   .tile.media { padding: 26px 60px 0 20px; }
@@ -10018,17 +10019,19 @@ header .pillbtn { height: 36px; padding: 0 14px 0 11px; font-size: 14px; --mdc-i
   .tile.lights { padding-top: 26px; }
   .slider { left: 20px; right: 20px; }
   .tabbar { position: absolute; z-index: 3; left: 50%; bottom: calc(14px + var(--sab)); transform: translateX(-50%);
-    display: flex; gap: 6px; padding: 6px 10px; border-radius: 999px;
+    display: flex; gap: 2px; padding: 6px 8px; border-radius: 999px;
     background: rgba(255,255,255,.17); border: 1px solid rgba(255,255,255,.22);
     backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
   .roomgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .roomcard { height: 112px; }
-  .tab { width: min(64px, calc((100vw - 64px) / var(--n))); height: 52px; flex-direction: column; gap: 2px;
+  .tab { width: min(64px, calc((100vw - 42px) / var(--n))); height: 52px; flex-direction: column; gap: 2px;
     --mdc-icon-size: 22px !important; display: grid; place-items: center; border-radius: 999px;
     --mdc-icon-size: 24px; opacity: .8; }
   .tab.active { opacity: 1; background: rgba(255,255,255,.2); }
   .tab { display: flex !important; align-items: center; justify-content: center; }
-  .tab-label { display: block; font-size: 10px; font-weight: 500; letter-spacing: .01em; }
+  /* „Einstellungen“ ist 6,1-mal so breit wie die Schrift hoch und soll in sein Feld passen. */
+  .tab-label { display: block; font-size: min(10px, calc((100vw - 42px) / var(--n) / 6.1)); font-weight: 500;
+    letter-spacing: .01em; white-space: nowrap; }
   .popup { padding: 12px; }
   .panel { padding: 16px; border-radius: 24px; }
   .ptitle { font-size: 22px; }
